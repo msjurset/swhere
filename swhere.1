@@ -1,0 +1,53 @@
+.TH SWHERE 1 "December 2026" "swhere 0.1.0" "User Commands"
+.SH NAME
+swhere \- concurrent local command, port, shell, env, service, and config origin locator
+.SH SYNOPSIS
+.B swhere
+[\fB\-json\fR]
+[\fB\-all\fR]
+[\fB\-v\fR]
+[\fB\-completion\fR \fISHELL\fR]
+[\fB\-version\fR]
+\fItarget\fR [\fItarget...\fR]
+.SH DESCRIPTION
+.B swhere
+is a zero-dependency Go CLI that locates the origin of commands, ports, aliases, shell functions, environment variables, services, and configuration files by running concurrent local probes:
+.IP \[bu] 2
+Port listener & process inspection (\fB:8080\fR, \fB8080\fR, \fBtcp:8080\fR, \fBudp:53\fR) via \fBlsof\fR and \fBps\fR, cross-referencing Homebrew formulae and LaunchAgent/LaunchDaemon plists
+.IP \[bu] 2
+Full \fB$PATH\fR scan in precedence order with symlink resolution, shadowed binary detection, and Homebrew Cellar/Caskroom origin reporting
+.IP \[bu] 2
+Shell definition & origin lookup consuming \fBSWHERE_SHELL_DEF\fR and scanning \fB~/.zshrc\fR, \fB~/.zshenv\fR, \fB~/.zprofile\fR, \fB~/.aliases\fR, \fB~/.zsh.d/*\fR, and \fB~/.zfuncs/<target>\fR
+.IP \[bu] 2
+Environment variable inspection with automatic secret redaction and \fBfile:line\fR assignment discovery across shell startup files and \fB.env\fR / \fB.env.local\fR
+.IP \[bu] 2
+Service & configuration file discovery across \fB~/Library/LaunchAgents\fR, \fB/Library/LaunchAgents\fR, \fB/Library/LaunchDaemons\fR, \fB/opt/homebrew/etc\fR, \fB~/.config/<target>\fR, and \fB~/.<target>*\fR dotfiles
+.SH OPTIONS
+.TP
+.B \-json
+Output structured JSON including timing and all probe fields.
+.TP
+.B \-all
+Run all probes regardless of target shape.
+.TP
+.B \-v
+Show verbose output including probe timing and untruncated non-sensitive environment variable values.
+.TP
+.BI \-completion " SHELL"
+Print shell completion script for \fBzsh\fR or \fBbash\fR.
+.TP
+.B \-version
+Print version and exit.
+.SH ENVIRONMENT
+.TP
+.B SWHERE_SHELL_DEF
+Optional \fBwhence \-v\fR output passed by the Zsh wrapper (\fB~/.zsh.d/swhere.zsh\fR) to identify interactive shell aliases, functions, and builtins.
+.TP
+.B NO_COLOR
+When set to any non-empty value, disables ANSI color output.
+.SH SEE ALSO
+.BR swhatis (1),
+.BR how (1),
+.BR lsof (8)
+.SH AUTHOR
+Mark Sjurseth

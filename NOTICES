@@ -1,0 +1,9 @@
+Third-Party Notices
+===================
+
+swhere is built exclusively using the Go standard library and has zero external
+third-party Go module dependencies.
+
+Runtime integrations (optional, invoked as standard system utilities if present):
+- `lsof` for port-to-process listener inspection
+- `ps` for executable path resolution by PID

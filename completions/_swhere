@@ -1,0 +1,25 @@
+#compdef swhere
+
+_swhere() {
+  local context state state_descr line
+  typeset -A opt_args
+
+  _arguments -C \
+    '(- *)-version[Print version and exit]' \
+    '(- *)-h[Show help]' \
+    '(- *)-help[Show help]' \
+    '(- *)-completion[Print shell completion script]:shell:(zsh bash)' \
+    '-json[Output structured JSON]' \
+    '-all[Run all probes regardless of target type]' \
+    '-v[Show verbose output including probe timing]' \
+    '*: :->args'
+
+  case "$state" in
+    args)
+      [[ "$PREFIX" == -* ]] && return 0
+      _command_names -e
+      ;;
+  esac
+}
+
+_swhere "$@"
