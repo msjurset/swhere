@@ -45,12 +45,13 @@ type Result struct {
 	Env        *EnvInfo       `json:"env,omitempty"`
 	Services   []ServiceMatch `json:"services,omitempty"`
 	Configs    []ConfigMatch  `json:"configs,omitempty"`
+	Apps       []AppOrigin    `json:"apps,omitempty"`
 	PortErrors []string       `json:"port_errors,omitempty"`
 }
 
 // Found reports whether at least one probe produced a finding.
 func (r Result) Found() bool {
-	if len(r.Ports) > 0 || len(r.Paths) > 0 || len(r.Brew) > 0 || len(r.Services) > 0 || len(r.Configs) > 0 {
+	if len(r.Ports) > 0 || len(r.Paths) > 0 || len(r.Brew) > 0 || len(r.Services) > 0 || len(r.Configs) > 0 || len(r.Apps) > 0 {
 		return true
 	}
 	if r.Shell != nil && (r.Shell.Summary != "" || len(r.Shell.Origins) > 0) {
@@ -341,6 +342,14 @@ func Run(ctx context.Context, target string, opts Options) Result {
 			mu.Lock()
 			res.Services = services
 			res.Configs = configs
+			mu.Unlock()
+		}()
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			apps := probeApp(ctx, target, opts.HomeDir)
+			mu.Lock()
+			res.Apps = apps
 			mu.Unlock()
 		}()
 	}

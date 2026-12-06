@@ -15,7 +15,7 @@ import (
 	"github.com/msjurset/swhere/internal/locate"
 )
 
-var version = "0.1.0"
+var version = "0.2.0"
 
 type palette struct {
 	reset   string
@@ -229,6 +229,31 @@ func render(stdout, stderr io.Writer, r locate.Result, p palette, verbose bool) 
 			} else {
 				fmt.Fprintf(stdout, "%s%s\n", tagPrefix(p, col, orig.Kind), loc)
 			}
+		}
+	}
+
+	for _, app := range r.Apps {
+		ver := ""
+		if app.Version != "" {
+			ver = " " + app.Version
+		}
+		idPart := ""
+		if app.BundleID != "" {
+			idPart = fmt.Sprintf(" %s(%s)%s", p.dim, app.BundleID, p.reset)
+		}
+		fmt.Fprintf(stdout, "%s%s%s%s\n", tagPrefix(p, p.cyan, "app"), app.Path, ver, idPart)
+		fmt.Fprintf(stdout, "%s%s\n", tagPrefix(p, p.green, "install"), app.Installer)
+		if app.Authority != "" {
+			fmt.Fprintf(stdout, "%s%s\n", tagPrefix(p, p.dim, "signed"), app.Authority)
+		}
+		if app.PkgID != "" {
+			fmt.Fprintf(stdout, "%s%s\n", tagPrefix(p, p.yellow, "pkg"), app.PkgID)
+		}
+		if app.InstallHist != "" {
+			fmt.Fprintf(stdout, "%s%s\n", tagPrefix(p, p.yellow, "receipt"), app.InstallHist)
+		}
+		for _, u := range app.WhereFroms {
+			fmt.Fprintf(stdout, "%s%s\n", tagPrefix(p, p.blue, "from"), u)
 		}
 	}
 

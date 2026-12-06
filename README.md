@@ -9,7 +9,8 @@
 - **Shell Definition & Origin Lookup**: Consumes `SWHERE_SHELL_DEF` (from the Zsh wrapper) and scans `~/.zshrc`, `~/.zshenv`, `~/.zprofile`, `~/.aliases`, `~/.zsh.d/*`, and `~/.zfuncs/<target>` for exact `file:line` alias and function definitions.
 - **Environment Variable Probe with Secret Redaction**: Checks whether a variable is set in the active environment and locates `file:line` assignments across shell startup files and `.env`/`.env.local` in the working directory. Automatically redacts values and assignment snippets for sensitive names (`KEY`, `SECRET`, `TOKEN`, `PASS`, `AUTH`, `CRED`, `PRIVATE`, `COOKIE`, `SESSION`, `JWT`, `BEARER`, `API`, `CERT`, `SALT`, `SIGN`).
 - **Service & Config Discovery**: Scans `~/Library/LaunchAgents`, `/Library/LaunchAgents`, `/Library/LaunchDaemons`, `/opt/homebrew/etc`, `~/.config/<target>`, and `~/.<target>*` dotfiles in `$HOME`.
-- **Clean Output**: Tagged terminal output (`[path]`, `[alias]`, `[func]`, `[env]`, `[port]`, `[service]`, `[config]`, `[brew]`) respecting `NO_COLOR` and non-TTY stdout, plus `-json` for machine-readable output.
+- **macOS App Provenance**: Inspects `/Applications/<App>.app` (e.g. `swhere Spotless`, `origin Ghostty`) to determine whether an app came from Homebrew Cask, the Mac App Store, a `.pkg` installer (`pkgutil` + `InstallHistory.plist`), or a direct developer download (`mdls kMDItemWhereFroms` + `codesign`).
+- **Clean Output**: Tagged terminal output (`[app]`, `[install]`, `[signed]`, `[pkg]`, `[receipt]`, `[from]`, `[path]`, `[alias]`, `[func]`, `[env]`, `[port]`, `[service]`, `[config]`, `[brew]`) respecting `NO_COLOR` and non-TTY stdout, plus `-json` for machine-readable output.
 
 ## Installation
 

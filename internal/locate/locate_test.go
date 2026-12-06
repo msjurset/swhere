@@ -340,3 +340,23 @@ func TestProbePortMocked(t *testing.T) {
 		t.Errorf("expected cross-referenced plist %q, got %+v", plistPath, pm.Services)
 	}
 }
+
+func TestParseInstallHistoryMatch(t *testing.T) {
+	xml := `<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><array>
+<dict>
+	<key>date</key><date>2026-05-10T14:00:00Z</date>
+	<key>displayName</key><string>DemoApp</string>
+	<key>displayVersion</key><string>3.2.1</string>
+	<key>packageIdentifiers</key><array><string>com.example.DemoApp</string></array>
+	<key>processName</key><string>Installer</string>
+</dict>
+</array></plist>`
+	proc, summary := parseInstallHistoryMatch(xml, "DemoApp", "com.example.DemoApp", "")
+	if proc != "Installer" {
+		t.Errorf("got proc %q, want Installer", proc)
+	}
+	if !strings.Contains(summary, "DemoApp 3.2.1 via Installer") {
+		t.Errorf("unexpected summary %q", summary)
+	}
+}
